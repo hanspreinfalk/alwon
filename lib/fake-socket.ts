@@ -11,6 +11,7 @@ export function useEventStream() {
 
   useEffect(() => {
     let timeout: ReturnType<typeof setTimeout>
+    let mounted = true
 
     const schedule = () => {
       const delay = Math.random() * 3000 + 1000
@@ -18,12 +19,17 @@ export function useEventStream() {
         if (!pausedRef.current) {
           addEvent(generateEvent())
         }
-        schedule()
+        if (mounted) {
+          schedule()
+        }
       }, delay)
     }
 
     schedule()
 
-    return () => clearTimeout(timeout)
+    return () => {
+      mounted = false
+      clearTimeout(timeout)
+    }
   }, [addEvent])
 }
