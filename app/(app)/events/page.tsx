@@ -363,28 +363,28 @@ export default function EventsPage() {
     }
   }, [events])
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey) return
-      const currentIdx = events.findIndex((ev) => ev.id === selectedEventId)
-      if (e.key === 'j') {
-        const next = events[currentIdx + 1]
-        if (next) selectEvent(next.id)
-      } else if (e.key === 'k') {
-        const prev = currentIdx > 0 ? events[currentIdx - 1] : events[0]
-        if (prev) selectEvent(prev.id)
-      } else if (e.key === 'f' && selectedEventId) {
-        toast.warning('Flagged for review.')
-      } else if (e.key === 'r' && selectedEventId) {
-        toast.success('Marked as resolved.')
-      } else if (e.key === 'Escape') {
-        selectEvent(null)
-      }
+  const handleKeyDown = useCallback((e: KeyboardEvent) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return
+    const currentIdx = events.findIndex((ev) => ev.id === selectedEventId)
+    if (e.key === 'j') {
+      const next = events[currentIdx + 1]
+      if (next) selectEvent(next.id)
+    } else if (e.key === 'k') {
+      const prev = currentIdx > 0 ? events[currentIdx - 1] : events[0]
+      if (prev) selectEvent(prev.id)
+    } else if (e.key === 'f' && selectedEventId) {
+      toast.warning('Flagged for review.')
+    } else if (e.key === 'r' && selectedEventId) {
+      toast.success('Marked as resolved.')
+    } else if (e.key === 'Escape') {
+      selectEvent(null)
     }
+  }, [events, selectedEventId, selectEvent])
 
+  useEffect(() => {
     document.addEventListener('keydown', handleKeyDown)
     return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [events, selectedEventId, selectEvent])
+  }, [handleKeyDown])
 
   const selectedEvent = events.find((e) => e.id === selectedEventId)
 
