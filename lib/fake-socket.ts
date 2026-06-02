@@ -7,7 +7,9 @@ import { useEventStore } from './store'
 export function useEventStream() {
   const { paused, addEvent } = useEventStore()
   const pausedRef = useRef(paused)
+  const addEventRef = useRef(addEvent)
   pausedRef.current = paused
+  addEventRef.current = addEvent
 
   useEffect(() => {
     let timeout: ReturnType<typeof setTimeout>
@@ -17,7 +19,7 @@ export function useEventStream() {
       const delay = Math.random() * 3000 + 1000
       timeout = setTimeout(() => {
         if (!pausedRef.current) {
-          addEvent(generateEvent())
+          addEventRef.current(generateEvent())
         }
         if (mounted) {
           schedule()
@@ -31,5 +33,5 @@ export function useEventStream() {
       mounted = false
       clearTimeout(timeout)
     }
-  }, [addEvent])
+  }, [])
 }
