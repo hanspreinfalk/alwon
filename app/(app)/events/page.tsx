@@ -363,8 +363,8 @@ export default function EventsPage() {
     }
   }, [events])
 
-  const handleKeyDown = useCallback(
-    (e: KeyboardEvent) => {
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return
       const currentIdx = events.findIndex((ev) => ev.id === selectedEventId)
       if (e.key === 'j') {
@@ -380,14 +380,11 @@ export default function EventsPage() {
       } else if (e.key === 'Escape') {
         selectEvent(null)
       }
-    },
-    [events, selectedEventId, selectEvent]
-  )
+    }
 
-  useEffect(() => {
     document.addEventListener('keydown', handleKeyDown)
     return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [handleKeyDown])
+  }, [events, selectedEventId, selectEvent])
 
   const selectedEvent = events.find((e) => e.id === selectedEventId)
 
