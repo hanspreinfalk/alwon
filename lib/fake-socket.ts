@@ -16,14 +16,14 @@ export function useEventStream() {
     let mounted = true
 
     const schedule = () => {
+      if (!mounted) return
       const delay = Math.random() * 3000 + 1000
       timeout = setTimeout(() => {
+        if (!mounted) return
         if (!pausedRef.current) {
           addEventRef.current(generateEvent())
         }
-        if (mounted) {
-          schedule()
-        }
+        schedule()
       }, delay)
     }
 
