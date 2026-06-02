@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { format } from 'date-fns'
 import {
@@ -349,7 +349,7 @@ export default function EventsPage() {
   const [activeCategory, setActiveCategory] = useState('All')
   const [activeSeverities, setActiveSeverities] = useState<string[]>([])
   const [flashId, setFlashId] = useState<string | null>(null)
-  const prevTopId = { current: null as string | null }
+  const prevTopId = useRef<string | null>(null)
 
   useEventStream()
 
